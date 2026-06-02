@@ -31,6 +31,7 @@
 #include <sys/times.h>
 
 #include "main.h"
+#include "usbd_cdc_if.h"
 
 
 /* Variables */
@@ -84,7 +85,7 @@ __attribute__((weak)) int _write(int file, char *ptr, int len)
 {
   (void)file;
 
-  if (HAL_UART_Transmit(&huart1, (uint8_t *)ptr, len, HAL_MAX_DELAY) == HAL_OK)
+  if (CDC_Transmit_FS((uint8_t *)ptr, (uint16_t)len) == USBD_OK)
   {
     return len;
   }
