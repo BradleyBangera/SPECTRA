@@ -65,7 +65,202 @@ static void MX_SPI1_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+u8g2_t u8g2;
 
+uint8_t u8x8_byte_stm32_hw_i2c(
+        u8x8_t *u8x8,
+        uint8_t msg,
+        uint8_t arg_int,
+        void *arg_ptr)
+{
+    static uint8_t buffer[128];
+    static uint8_t buf_idx;
+    uint8_t *data;
+
+    switch(msg)
+    {
+        case U8X8_MSG_BYTE_INIT:
+            break;
+
+        case U8X8_MSG_BYTE_START_TRANSFER:
+            buf_idx = 0;
+            break;
+
+        case U8X8_MSG_BYTE_SEND:
+
+            data = (uint8_t *)arg_ptr;
+
+            while(arg_int > 0)
+            {
+                buffer[buf_idx++] = *data++;
+                arg_int--;
+            }
+
+            break;
+
+        case U8X8_MSG_BYTE_END_TRANSFER:
+
+            HAL_I2C_Master_Transmit(
+                    &hi2c1,
+                    u8x8_GetI2CAddress(u8x8),
+                    buffer,
+                    buf_idx,
+                    HAL_MAX_DELAY);
+
+            break;
+
+        default:
+            return 0;
+    }
+
+    return 1;
+}
+
+uint8_t u8x8_stm32_gpio_and_delay(
+        u8x8_t *u8x8,
+        uint8_t msg,
+        uint8_t arg_int,
+        void *arg_ptr)
+{
+    switch(msg)
+    {
+        case U8X8_MSG_GPIO_AND_DELAY_INIT:
+            break;
+
+        case U8X8_MSG_DELAY_MILLI:
+            HAL_Delay(arg_int);
+            break;
+
+        default:
+            break;
+    }
+
+    return 1;
+}
+
+void OLED_Init(void)
+{
+    u8g2_Setup_ssd1306_i2c_128x64_noname_f(
+            &u8g2,
+            U8G2_R0,
+            u8x8_byte_stm32_hw_i2c,
+            u8x8_stm32_gpio_and_delay);
+
+    u8x8_SetI2CAddress(
+            &u8g2.u8x8,
+            0x3C << 1);   // Replace if scanner found different address
+
+    u8g2_InitDisplay(&u8g2);
+    u8g2_SetPowerSave(&u8g2, 0);
+}
+
+// [BEGIN lopaka generated]
+
+
+// [BEGIN lopaka generated]
+void drawScreen_1(void) {
+    u8g2_ClearBuffer(&u8g2);
+    u8g2_SetBitmapMode(&u8g2, 1);
+    u8g2_SetFontMode(&u8g2, 1);
+
+    // line 3
+    u8g2_DrawLine(&u8g2, 1, 12, 126, 12);
+
+    // string 4
+    u8g2_SetFont(&u8g2, u8g2_font_5x7_tr);
+    u8g2_DrawStr(&u8g2, 1, 9, "12-05-2026");
+
+    // string 4 copy 1
+    u8g2_DrawStr(&u8g2, 84, 9, "12:44:55");
+
+    // string 6
+    u8g2_DrawStr(&u8g2, 61, 9, "REC");
+
+    // string 7
+    u8g2_DrawStr(&u8g2, 4, 26, "T1:");
+
+    // string 7 copy 1
+    u8g2_DrawStr(&u8g2, 4, 36, "T1:");
+
+    // string 7 copy 2
+    u8g2_DrawStr(&u8g2, 4, 46, "T1:");
+
+    // string 7 copy 3
+    u8g2_DrawStr(&u8g2, 4, 57, "T1:");
+
+    // string 11
+    u8g2_DrawStr(&u8g2, 25, 26, "21");
+
+    // ellipse 12
+//    u8g2_DrawEllipse(&u8g2, 36, 19, 0, 0);
+
+    // string 14 copy 2
+    u8g2_DrawStr(&u8g2, 50, 26, "C");
+
+    // string 11 copy 1
+    u8g2_DrawStr(&u8g2, 25, 26, "21");
+
+    // string 11 copy 3
+    u8g2_DrawStr(&u8g2, 25, 26, "21.5");
+
+    // string 11 copy 2
+    u8g2_DrawStr(&u8g2, 25, 36, "21.5");
+
+    // ellipse 13 copy 3
+//    u8g2_DrawEllipse(&u8g2, 47, 19, 1, 1);
+
+    // string 14 copy 1
+    u8g2_DrawStr(&u8g2, 50, 26, "C");
+
+    // ellipse 13 copy 2
+//    u8g2_DrawEllipse(&u8g2, 47, 28, 1, 1);
+
+    // string 14 copy 3
+    u8g2_DrawStr(&u8g2, 51, 36, "C");
+
+}
+void drawScreen_2(void) {
+    u8g2_ClearBuffer(&u8g2);
+    u8g2_SetBitmapMode(&u8g2, 1);
+    u8g2_SetFontMode(&u8g2, 1);
+
+    // rect 1
+    u8g2_DrawRFrame(&u8g2, 0, 0, 128, 64, 9);
+
+    // string 2
+    u8g2_SetFont(&u8g2, u8g2_font_timR14_tr);
+    u8g2_DrawStr(&u8g2, 23, 19, "SPECTRA");
+
+    // string 3
+    u8g2_SetFont(&u8g2, u8g2_font_5x7_tr);
+    u8g2_DrawStr(&u8g2, 17, 31, "Sensor Platform for");
+
+    // string 3 copy 1
+    u8g2_DrawStr(&u8g2, 15, 41, "Embedded Calibration,");
+
+    // string 3 copy 2
+    u8g2_DrawStr(&u8g2, 19, 51, "Thermal & Recording ");
+
+    // string 3 copy 3
+    u8g2_DrawStr(&u8g2, 46, 60, "Analysis ");
+
+}
+void drawScreen_3(void) {
+    u8g2_ClearBuffer(&u8g2);
+    u8g2_SetBitmapMode(&u8g2, 1);
+    u8g2_SetFontMode(&u8g2, 1);
+
+    // rect 1
+    u8g2_DrawRFrame(&u8g2, 0, 0, 128, 64, 9);
+
+    // string 2
+    u8g2_SetFont(&u8g2, u8g2_font_timR24_tr);
+    u8g2_DrawStr(&u8g2, 49, 36, "C");
+
+    // string 2 copy 1
+    u8g2_DrawStr(&u8g2, 57, 50, "B");
+
+}
 /* USER CODE END 0 */
 
 /**
@@ -104,6 +299,38 @@ int main(void)
   MX_USB_DEVICE_Init();
   /* USER CODE BEGIN 2 */
   printf("USART1 printf ready\r\n");
+  OLED_Init();
+
+     u8g2_ClearBuffer(&u8g2);
+
+     u8g2_SetFont(
+             &u8g2,
+             u8g2_font_6x10_tf);
+
+     u8g2_DrawStr(
+             &u8g2,
+             0,
+             15,
+             "SPECTRA");
+
+     u8g2_DrawStr(
+             &u8g2,
+             0,
+             30,
+             "STM32F413ZH");
+
+     u8g2_SendBuffer(&u8g2);
+     drawScreen_3();
+        u8g2_SendBuffer(&u8g2);
+
+        HAL_Delay(5000);
+     drawScreen_2();
+     u8g2_SendBuffer(&u8g2);
+
+     HAL_Delay(5000);
+
+     drawScreen_1();
+     u8g2_SendBuffer(&u8g2);
   /* USER CODE END 2 */
 
   /* Infinite loop */
