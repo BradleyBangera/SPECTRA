@@ -1,0 +1,3 @@
+Core/Src/U8g2/u8x8_message.o: ../Core/Src/U8g2/u8x8_message.c \
+ ../Core/Src/U8g2/../U8g2/u8x8.h
+../Core/Src/U8g2/../U8g2/u8x8.h:

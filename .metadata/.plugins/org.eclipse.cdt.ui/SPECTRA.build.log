@@ -1,0 +1,10 @@
+21:16:09 **** Incremental Build of configuration Debug for project SPECTRA ****
+make -j12 all 
+arm-none-eabi-size  SPECTRA.elf 
+   text	   data	    bss	    dec	    hex	filename
+  41444	    500	   2500	  44444	   ad9c	SPECTRA.elf
+Finished building: default.size.stdout
+ 
+
+21:16:11 Build Finished. 0 errors, 0 warnings. (took 1s.898ms)
+
